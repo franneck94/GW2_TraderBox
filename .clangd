@@ -1,4 +1,4 @@
-# The database is created by scripts/create_clangd_database.ps1.
+# The database is created by common/scripts/create_clangd_database.ps1.
 CompileFlags:
   CompilationDatabase: build/clangd
   # the standard library of Visual Studio wants a newer clang than the installed one

@@ -71,7 +71,7 @@ namespace
     {
         using namespace Settings;
 
-        read(SHOW_WINDOW, ShowWindow);
+        read(SHOW_WINDOW, ::Settings::ShowWindow);
         read(THEME_NAME, ThemeName);
         read(FONT_SIZE_PERCENT, FontSizePercent);
         FontSizePercent = std::clamp(FontSizePercent, Theme::MIN_FONT_SIZE_PERCENT, Theme::MAX_FONT_SIZE_PERCENT);

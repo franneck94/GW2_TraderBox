@@ -7,3 +7,6 @@
 [submodule "rtapi"]
 	path = rtapi
 	url = https://github.com/RaidcoreGG/GW2-RealTime-API-Releases
+[submodule "common"]
+	path = common
+	url = https://github.com/franneck94/GW2_AddonCommon.git
