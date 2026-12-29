@@ -6,6 +6,10 @@
 2. Replace `GW2_TraderBox.dll` in the folder XXX\GW2\addons with the new one.
 3. Start the game. Your settings stay.
 
+## 1.0.1
+
+- New addon icon.
+
 ## 1.0.0
 
 - The tabs Prices, Orders, and Calculators of GW2 HelperBox++ are now an addon of their own.
