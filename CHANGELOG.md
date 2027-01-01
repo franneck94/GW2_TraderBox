@@ -9,6 +9,7 @@
 ## 1.0.1
 
 - New addon icon.
+- Orders: a label next to the Trading Post shows if your orders are outdated.
 
 ## 1.0.0
 

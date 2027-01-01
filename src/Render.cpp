@@ -311,6 +311,7 @@ void Render::render()
     update_outdated_order_notifications();
     update_filled_order_notifications();
     update_watchlist_price_alerts();
+    render_trading_pin();
     auto popup_offset_y = POPUP_START_Y;
     render_filled_order_notifications(popup_offset_y);
     render_outdated_order_notifications(popup_offset_y);

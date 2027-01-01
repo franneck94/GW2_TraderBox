@@ -68,6 +68,7 @@ The addon only reads your data, an API key cannot change anything in your accoun
 - **Buy and sell orders:** those that were outbid or undercut come first. The summary shows how much gold is in your orders. Each list shows its total next to its name, for sell orders before the fees.
 - **Tracked Material Totals:** how many materials you ordered, also in stacks.
 - **Trade History and Profit:** what you spent and earned in up to 90 days, and the profit of your flips after the fees of 15%.
+- A label next to the Trading Post window shows if orders of your main account are outdated. To find the window, the addon reads the memory of the game. ArenaNet's rules for addons do not cover this, use it at your own risk. After a game update the label can be missing until the addon is updated.
 - Popups tell you when an order was filled or is outdated. Instant buys and sells get none. You can turn them off in the settings.
 
 ### Calculators

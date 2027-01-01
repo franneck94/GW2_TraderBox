@@ -129,9 +129,6 @@ void Render::update_watchlist_price_alerts()
 
 void Render::update_outdated_order_notifications()
 {
-    if (!Settings::ShowOutdatedOrders)
-        return;
-
     static constexpr auto POLL_INTERVAL = std::chrono::seconds(60);
     static constexpr std::size_t MAX_REMEMBERED_ORDERS = 1000;
 
@@ -139,6 +136,8 @@ void Render::update_outdated_order_notifications()
     const auto accounts = Accounts::WithOrderPopups();
     auto settings_changed = false;
     auto are_all_loaded = true;
+    if (Settings::APIKey.empty())
+        outdated_order_count.reset();
     for (const auto &[account_name, api_key] : accounts)
     {
         auto &my_orders = data.my_orders[api_key];
@@ -162,6 +161,9 @@ void Render::update_outdated_order_notifications()
             continue;
         }
 
+        if (api_key == Settings::APIKey)
+            outdated_order_count = static_cast<int>(my_orders.buys.size() + my_orders.sells.size());
+
         const auto account = api_key == Settings::APIKey ? std::string{} : account_name;
         const auto add_new_notifications = [&](const std::vector<MyOrderEntry> &outdated, const std::vector<MyOrderEntry> &leading, const bool is_buy)
         {
@@ -180,7 +182,7 @@ void Render::update_outdated_order_notifications()
                 settings_changed = true;
 
                 /* don't spam notifications for orders that were already outdated when the addon started */
-                if (item_announced || !poll.has_baseline)
+                if (item_announced || !poll.has_baseline || !Settings::ShowOutdatedOrders)
                     continue;
 
                 pending_outdated_order_notifications.push_back(OutdatedOrderNotification{
