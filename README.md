@@ -68,7 +68,7 @@ The addon only reads your data, an API key cannot change anything in your accoun
 - **Buy and sell orders:** those that were outbid or undercut come first. The summary shows how much gold is in your orders. Each list shows its total next to its name, for sell orders before the fees.
 - **Tracked Material Totals:** how many materials you ordered, also in stacks.
 - **Trade History and Profit:** what you spent and earned in up to 90 days, and the profit of your flips after the fees of 15%.
-- A label next to the Trading Post window shows if orders of your main account are outdated. To find the window, the addon reads the memory of the game. ArenaNet's rules for addons do not cover this, use it at your own risk. After a game update the label can be missing until the addon is updated.
+- A label next to the Trading Post window shows which orders of your main account are outdated, with your price. You can add the current price in the settings. To find the window, the addon reads the memory of the game. ArenaNet's rules for addons do not cover this, use it at your own risk. After a game update the label can be missing until the addon is updated.
 - Popups tell you when an order was filled or is outdated. Instant buys and sells get none. You can turn them off in the settings.
 
 ### Calculators
@@ -85,7 +85,7 @@ The addon only reads your data, an API key cannot change anything in your accoun
 - **Popup Duration** and **Hide Notifications While In Combat** for all popups.
 - **Start Tab:** the tab that the window opens with.
 - **Prices:** run the scripts without a window, the ecto rate for salvaging, and **Update Scripts** to download the programs again.
-- **Orders:** which popups you get, also for your other accounts, and the account that the Orders tab shows first.
+- **Orders:** which popups you get, also for your other accounts, the current price in the label next to the Trading Post, and the account that the Orders tab shows first.
 
 ## Your data
 
@@ -100,10 +100,10 @@ The addon only reads your data, an API key cannot change anything in your accoun
 
 ## Building
 
-You need Visual Studio 2022 and CMake. The code that is shared with GW2 HelperBox++ is in the submodule [common](https://github.com/franneck94/GW2_AddonCommon).
+You need Visual Studio 2022 and CMake. The code that is shared with GW2 HelperBox++ is in the submodule [common](https://github.com/franneck94/GW2_AddonCommon). The build also needs the private submodule `GW2_RE`, so it only works with access to it.
 
 ```
-git submodule update --init
+git submodule update --init --recursive
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```

@@ -9,11 +9,9 @@
 
 #include "Data.h"
 #include "ItemPrices.h"
+#include "gw2re/game/TradingPostWindow.h"
 #include "Theme.h"
 #include "Types.h"
-#ifdef HAS_TRADING_PIN
-#include "gw2re/game/TradingPostWindow.h"
-#endif
 
 class Render
 {
@@ -68,10 +66,13 @@ private:
     void update_watchlist_price_alerts();
     void render_watchlist_price_alert_notifications(float &offset_y);
 
-    std::optional<int> outdated_order_count; // of the main account
-#ifdef HAS_TRADING_PIN
+    struct OutdatedOrders
+    {
+        std::vector<MyOrderEntry> buys;
+        std::vector<MyOrderEntry> sells;
+    };
+    std::optional<OutdatedOrders> pinned_orders; // of the main account
     TradingPostWindow trading_post;
-#endif
     std::vector<OutdatedOrderNotification> outdated_order_notifications;
     std::vector<OutdatedOrderNotification> pending_outdated_order_notifications;
     std::vector<FilledOrderNotification> filled_order_notifications;

@@ -33,6 +33,7 @@ namespace Settings
     extern bool ScriptsInBackground;
     extern bool ShowOutdatedOrders;
     extern bool ShowFilledOrders;
+    extern bool ShowPinCurrentPrice; // in the label next to the trading post
     extern bool OrderPopupsForAllAccounts;
     extern std::string OrdersAccount; // the name of the one that the Orders tab shows first, empty for the main account
     extern int TradeHistoryDays;      // the last chosen period

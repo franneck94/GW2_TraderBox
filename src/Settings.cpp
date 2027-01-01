@@ -22,6 +22,7 @@ namespace
     constexpr auto SCRIPTS_IN_BACKGROUND = "ScriptsInBackground";
     constexpr auto SHOW_OUTDATED_ORDERS = "ShowOutdatedOrders";
     constexpr auto SHOW_FILLED_ORDERS = "ShowFilledOrders";
+    constexpr auto SHOW_PIN_CURRENT_PRICE = "ShowPinCurrentPrice";
     constexpr auto ORDER_POPUPS_FOR_ALL_ACCOUNTS = "OrderPopupsForAllAccounts";
     constexpr auto ORDERS_ACCOUNT = "OrdersAccount";
     constexpr auto TRADE_HISTORY_DAYS = "TradeHistoryDays";
@@ -84,6 +85,7 @@ namespace
         read(SCRIPTS_IN_BACKGROUND, ScriptsInBackground);
         read(SHOW_OUTDATED_ORDERS, ShowOutdatedOrders);
         read(SHOW_FILLED_ORDERS, ShowFilledOrders);
+        read(SHOW_PIN_CURRENT_PRICE, ShowPinCurrentPrice);
         read(ORDER_POPUPS_FOR_ALL_ACCOUNTS, OrderPopupsForAllAccounts);
         read(ORDERS_ACCOUNT, OrdersAccount);
         read(TRADE_HISTORY_DAYS, TradeHistoryDays);
@@ -152,6 +154,7 @@ namespace Settings
         Settings[SCRIPTS_IN_BACKGROUND] = ScriptsInBackground;
         Settings[SHOW_OUTDATED_ORDERS] = ShowOutdatedOrders;
         Settings[SHOW_FILLED_ORDERS] = ShowFilledOrders;
+        Settings[SHOW_PIN_CURRENT_PRICE] = ShowPinCurrentPrice;
         Settings[ORDER_POPUPS_FOR_ALL_ACCOUNTS] = OrderPopupsForAllAccounts;
         Settings[ORDERS_ACCOUNT] = OrdersAccount;
         Settings[TRADE_HISTORY_DAYS] = TradeHistoryDays;
@@ -188,6 +191,7 @@ namespace Settings
     bool ScriptsInBackground = true;
     bool ShowOutdatedOrders = true;
     bool ShowFilledOrders = true;
+    bool ShowPinCurrentPrice = false;
     bool OrderPopupsForAllAccounts = false;
     std::string OrdersAccount;
     int TradeHistoryDays = 7;

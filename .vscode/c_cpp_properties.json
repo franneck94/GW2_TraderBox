@@ -3,7 +3,9 @@
     {
       "name": "windows-gcc-x64",
       "includePath": [
-        "${workspaceFolder}/**"
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/GW2_RE",
+        "${workspaceFolder}/GW2_RE/scanner/include"
       ],
       "compilerPath": "C:/cygwin64/bin/x86_64-w64-mingw32-gcc.exe",
       "cStandard": "${default}",

@@ -137,7 +137,7 @@ void Render::update_outdated_order_notifications()
     auto settings_changed = false;
     auto are_all_loaded = true;
     if (Settings::APIKey.empty())
-        outdated_order_count.reset();
+        pinned_orders.reset();
     for (const auto &[account_name, api_key] : accounts)
     {
         auto &my_orders = data.my_orders[api_key];
@@ -162,7 +162,7 @@ void Render::update_outdated_order_notifications()
         }
 
         if (api_key == Settings::APIKey)
-            outdated_order_count = static_cast<int>(my_orders.buys.size() + my_orders.sells.size());
+            pinned_orders = OutdatedOrders{my_orders.buys, my_orders.sells};
 
         const auto account = api_key == Settings::APIKey ? std::string{} : account_name;
         const auto add_new_notifications = [&](const std::vector<MyOrderEntry> &outdated, const std::vector<MyOrderEntry> &leading, const bool is_buy)

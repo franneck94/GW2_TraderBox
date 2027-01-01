@@ -51,13 +51,9 @@ add_library(GW2_TraderBox SHARED
 )
 target_include_directories(GW2_TraderBox PRIVATE "src" "resources")
 target_link_libraries(GW2_TraderBox PRIVATE addon_common)
-# The label next to the trading post needs a private library, without it the addon is built without the label.
-set(GW2_RE_DIR "${CMAKE_SOURCE_DIR}/../GW2_SquadNotes/GW2_RE" CACHE PATH "Path to the GW2_RE repository")
-if(EXISTS "${GW2_RE_DIR}/CMakeLists.txt")
-    add_subdirectory("${GW2_RE_DIR}" "${CMAKE_BINARY_DIR}/GW2_RE")
-    target_link_libraries(GW2_TraderBox PRIVATE gw2_re)
-    target_compile_definitions(GW2_TraderBox PRIVATE HAS_TRADING_PIN)
-endif()
+# GW2_RE is a private submodule, it finds the window of the trading post
+add_subdirectory(GW2_RE)
+target_link_libraries(GW2_TraderBox PRIVATE gw2_re)
 set_target_properties(GW2_TraderBox PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_SOURCE_DIR}/bin/debug"
     RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_SOURCE_DIR}/bin/release"

@@ -278,6 +278,9 @@ void Render::settings_child()
     Theme::BeginCard("Orders", card_size);
     checkbox("Show Outdated Orders Popup", Settings::ShowOutdatedOrders);
     checkbox("Show Filled Orders Popup", Settings::ShowFilledOrders);
+    checkbox("Current Price at Trading Post", Settings::ShowPinCurrentPrice);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("Also show the current price of each outdated order in the label next to the Trading Post.");
     checkbox("Popups for All Accounts", Settings::OrderPopupsForAllAccounts);
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Also for the linked accounts. Their API keys need the \"tradingpost\" permission.");

@@ -6,10 +6,14 @@
 2. Replace `GW2_TraderBox.dll` in the folder XXX\GW2\addons with the new one.
 3. Start the game. Your settings stay.
 
+## 1.1.0
+
+- Orders: a label next to the Trading Post shows which of your orders are outdated.
+- Orders: a new setting adds the current price to this label.
+
 ## 1.0.1
 
 - New addon icon.
-- Orders: a label next to the Trading Post shows if your orders are outdated.
 
 ## 1.0.0
 
