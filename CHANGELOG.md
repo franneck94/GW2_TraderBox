@@ -6,6 +6,12 @@
 2. Replace `GW2_TraderBox.dll` in the folder XXX\GW2\addons with the new one.
 3. Start the game. Your settings stay.
 
+## 1.2.0
+
+- Orders: the label at the Trading Post no longer shows on the Gem Store and Currency Exchange tabs.
+- Orders: you can move the label at the Trading Post. Unlock it in the settings and drag it.
+- Orders: new settings for this label: compact view, buy or sell orders only, quantity, difference to the current price, number of orders, and hide it when all orders are up to date.
+
 ## 1.1.0
 
 - Orders: a label next to the Trading Post shows which of your orders are outdated.

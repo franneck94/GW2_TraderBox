@@ -278,9 +278,6 @@ void Render::settings_child()
     Theme::BeginCard("Orders", card_size);
     checkbox("Show Outdated Orders Popup", Settings::ShowOutdatedOrders);
     checkbox("Show Filled Orders Popup", Settings::ShowFilledOrders);
-    checkbox("Current Price at Trading Post", Settings::ShowPinCurrentPrice);
-    if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("Also show the current price of each outdated order in the label next to the Trading Post.");
     checkbox("Popups for All Accounts", Settings::OrderPopupsForAllAccounts);
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Also for the linked accounts. Their API keys need the \"tradingpost\" permission.");
@@ -301,6 +298,28 @@ void Render::settings_child()
         }
         ImGui::EndCombo();
     }
+    Theme::EndCard();
+
+    Theme::BeginCard("Label at Trading Post", ImVec2(available_width, Theme::CardHeight(0, 10)));
+    Theme::Checkbox("Unlock to Drag", &is_pin_unlocked);
+    ImGui::SameLine();
+    if (Theme::Button("Reset Position"))
+    {
+        Settings::PinOffsetX = 6.0f;
+        Settings::PinOffsetY = 60.0f;
+        Settings::Save(Globals::SettingsPath);
+    }
+    checkbox("Compact (Only the Number of Orders)", Settings::PinCompact);
+    checkbox("Buy Orders", Settings::PinShowBuys);
+    checkbox("Sell Orders", Settings::PinShowSells);
+    checkbox("Quantity", Settings::PinShowQuantity);
+    checkbox("Current Price", Settings::ShowPinCurrentPrice);
+    checkbox("Difference to Current Price", Settings::PinShowDifference);
+    checkbox("Hide When All Orders Are up to Date", Settings::PinHideUpToDate);
+    ImGui::SetNextItemWidth(Theme::Scaled(160.0f));
+    ImGui::SliderInt("Orders per List", &Settings::PinMaxOrders, 1, 20);
+    if (ImGui::IsItemDeactivatedAfterEdit())
+        Settings::Save(Globals::SettingsPath);
     Theme::EndCard();
 }
 

@@ -34,6 +34,15 @@ namespace Settings
     extern bool ShowOutdatedOrders;
     extern bool ShowFilledOrders;
     extern bool ShowPinCurrentPrice; // in the label next to the trading post
+    extern bool PinCompact;
+    extern bool PinShowBuys;
+    extern bool PinShowSells;
+    extern bool PinShowQuantity;
+    extern bool PinShowDifference;
+    extern bool PinHideUpToDate;
+    extern int PinMaxOrders; // of each kind
+    extern float PinOffsetX; // from the upper right corner of the trading post window, without the font scale
+    extern float PinOffsetY;
     extern bool OrderPopupsForAllAccounts;
     extern std::string OrdersAccount; // the name of the one that the Orders tab shows first, empty for the main account
     extern int TradeHistoryDays;      // the last chosen period

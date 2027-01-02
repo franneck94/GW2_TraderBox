@@ -73,6 +73,8 @@ private:
     };
     std::optional<OutdatedOrders> pinned_orders; // of the main account
     TradingPostWindow trading_post;
+    bool is_pin_unlocked = false;
+    bool is_pin_dragged = false;
     std::vector<OutdatedOrderNotification> outdated_order_notifications;
     std::vector<OutdatedOrderNotification> pending_outdated_order_notifications;
     std::vector<FilledOrderNotification> filled_order_notifications;
